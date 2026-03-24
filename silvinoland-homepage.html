@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silvinoland — Artesanía en Madera con Grabado Láser</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito+Sans:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F6F1EB;--surface:#EDE7DF;--card:#FFFFFF;
+  --wood:#5C3D2E;--wood-light:#8B6F47;--wood-dark:#3A2518;
+  --gold:#B8943E;--cream:#FAF7F2;--warm-bg:#F0E8DD;
+  --text:#3A2518;--text-mid:#6B5744;--text-light:#9C8B7A;
+  --green:#4A7C59;--green-dark:#3a5232;--green-deeper:#2d4027;
+  --accent:#C4956A;
+  --font-d:'Playfair Display',serif;
+  --font-s:'Dancing Script',cursive;
+  --font-b:'Nunito Sans',sans-serif;
+  --font-sr:'Lora',serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+img{max-width:100%;display:block}
+
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.rv{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1)}.rv.v{opacity:1;transform:translateY(0)}
+
+/* ══ NAVBAR ══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(246,241,235,0.75);backdrop-filter:blur(14px);transition:all 0.4s}
+nav.scrolled{background:rgba(246,241,235,0.96);box-shadow:0 1px 0 rgba(92,61,46,0.06)}
+.nl{font:700 22px var(--font-d);color:var(--wood-dark);letter-spacing:3px;text-transform:uppercase}
+.nk{display:flex;gap:28px;list-style:none}.nk a{font:400 13px var(--font-b);color:var(--text-mid);text-decoration:none;transition:color 0.3s}.nk a:hover{color:var(--wood-dark)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nc{font:500 12px var(--font-b);color:#fff;background:var(--wood);padding:9px 22px;border-radius:3px;text-decoration:none;transition:all 0.3s;border:none;cursor:pointer}.nc:hover{background:var(--wood-dark)}
+.cart-icon{position:relative;cursor:pointer;padding:4px}
+.cart-icon svg{width:20px;height:20px;stroke:var(--wood);fill:none;stroke-width:1.8}
+.cart-badge{position:absolute;top:-2px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font:700 9px var(--font-b);display:flex;align-items:center;justify-content:center}
+
+/* ══ HERO ══ */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:88vh;margin-top:54px}
+.hero-left{position:relative;overflow:hidden;background:linear-gradient(160deg,#4a6741,var(--green-dark) 50%,var(--green-deeper))}
+.hero-left iframe{position:absolute;top:50%;left:50%;width:140%;height:140%;transform:translate(-50%,-50%);border:none;pointer-events:none}
+.hero-left-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(74,103,65,0.82),rgba(58,82,50,0.72));z-index:2;display:flex;flex-direction:column;justify-content:center;padding:56px}
+.hero-left-overlay::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 8Q56 24 40 40Q24 24 40 8z' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='0.5'/%3E%3C/svg%3E")}
+.hlc{position:relative;z-index:3;max-width:420px}
+.hs{font:600 clamp(28px,3.2vw,42px) var(--font-s);color:rgba(255,255,255,0.92);line-height:1.3;margin-bottom:16px;opacity:0;animation:fu .8s .3s forwards}
+.hsu{font:300 14px/1.7 var(--font-b);color:rgba(255,255,255,0.55);margin-bottom:24px;opacity:0;animation:fu .8s .5s forwards}
+.hb{font:700 16px var(--font-d);color:rgba(255,255,255,0.85);letter-spacing:5px;text-transform:uppercase;opacity:0;animation:fu .8s .7s forwards}
+.play-btn{position:absolute;bottom:20px;right:20px;z-index:4;display:flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(0,0,0,0.35);backdrop-filter:blur(8px);border-radius:100px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);opacity:0;animation:fi 1s 1.2s forwards;transition:background 0.3s;color:#fff;text-decoration:none}
+.play-btn:hover{background:rgba(0,0,0,0.55)}.play-btn svg{width:14px;height:14px;fill:#fff}
+.play-btn span{font:500 10px var(--font-b);color:#fff;letter-spacing:1px;text-transform:uppercase}
+
+.hero-right{background:linear-gradient(145deg,#3A2518,#5C3D2E);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px;overflow:hidden}
+.carousel-container{position:relative;width:100%;max-width:500px;overflow:hidden;border-radius:8px;margin-bottom:20px}
+.carousel-track{display:flex;transition:transform 0.6s cubic-bezier(.4,0,.2,1);will-change:transform}
+.carousel-slide{min-width:100%;position:relative}
+.carousel-slide img{width:100%;height:340px;object-fit:cover;border-radius:8px}
+.carousel-slide .slide-label{position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(transparent,rgba(0,0,0,0.7));border-radius:0 0 8px 8px;color:#fff;font:600 14px var(--font-d)}
+.carousel-dots{display:flex;gap:8px;margin-bottom:16px}
+.carousel-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.25);cursor:pointer;transition:all 0.3s;border:none}
+.carousel-dot.active{background:rgba(255,255,255,0.9);transform:scale(1.2)}
+.carousel-arrows{position:absolute;top:50%;width:100%;display:flex;justify-content:space-between;transform:translateY(-50%);padding:0 8px;z-index:3;pointer-events:none}
+.carousel-arrow{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,0.4);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:all;transition:all 0.3s;color:#fff}
+.carousel-arrow:hover{background:rgba(0,0,0,0.65)}
+.carousel-arrow svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+.hrc{text-align:center;position:relative;z-index:2}
+.hcat{font:400 13px var(--font-b);color:rgba(255,255,255,0.45);letter-spacing:5px;text-transform:uppercase;margin-bottom:8px}
+.hct{font:700 clamp(24px,2.8vw,36px) var(--font-d);color:#fff}
+
+/* ══ BANNER + TRUST ══ */
+.sb{background:var(--warm-bg);padding:22px 40px;text-align:center;border-top:1px solid rgba(92,61,46,0.05);border-bottom:1px solid rgba(92,61,46,0.05)}
+.sb p{font:500 clamp(16px,2.2vw,24px) var(--font-s);color:var(--wood-light)}
+.tb{background:var(--card);padding:16px 40px;display:flex;justify-content:center;gap:36px;flex-wrap:wrap;border-bottom:1px solid rgba(92,61,46,0.05)}
+.ti{display:flex;align-items:center;gap:7px;font:400 12px var(--font-b);color:var(--text-mid)}.ti svg{width:15px;height:15px;stroke:var(--green);fill:none;stroke-width:1.5}
+
+/* ══ SECTIONS ══ */
+section{padding:72px 48px}
+.st{font:500 11px var(--font-b);color:var(--gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:10px}
+.sh{font:700 clamp(26px,3vw,38px)/1.15 var(--font-d);color:var(--wood-dark);margin-bottom:12px}
+.sd{font:400 14px/1.7 var(--font-b);color:var(--text-light);max-width:480px}
+
+/* ══ CATEGORIES ══ */
+.cat-filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;margin-bottom:36px}
+.cat-btn{font:500 12px var(--font-b);color:var(--text-mid);background:var(--card);border:1px solid rgba(92,61,46,0.1);padding:9px 22px;border-radius:100px;cursor:pointer;transition:all 0.3s;letter-spacing:0.5px}
+.cat-btn:hover{border-color:var(--accent);color:var(--wood-dark);background:rgba(196,149,106,0.06)}
+.cat-btn.active{background:var(--wood);color:#fff;border-color:var(--wood)}
+
+/* ══ PRODUCTS ══ */
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:0 auto}
+.pc{background:var(--card);border-radius:8px;overflow:hidden;transition:all 0.4s;cursor:pointer;border:1px solid rgba(92,61,46,0.05)}
+.pc:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(92,61,46,0.1)}
+.pc.hidden{display:none}
+.pi{height:220px;background:var(--surface);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pi img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}.pc:hover .pi img{transform:scale(1.05)}
+.pi .pb{position:absolute;top:8px;right:8px;padding:3px 9px;background:rgba(196,149,106,0.15);border:1px solid rgba(196,149,106,0.2);border-radius:100px;font:500 9px var(--font-b);color:var(--accent)}
+.pf{padding:14px}
+.pn{font:600 14px var(--font-d);color:var(--wood-dark);margin-bottom:3px}
+.pp{font:500 12px var(--font-b);color:var(--gold)}
+.pr{font:400 11px var(--font-b);color:var(--gold);margin-top:5px}
+
+/* ══ PERSONALIZATION ══ */
+.pers{background:var(--card)}
+.pers-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:1080px;margin:0 auto;align-items:start}
+.preview-panel{background:var(--bg);border-radius:12px;padding:32px;text-align:center;border:1px solid rgba(92,61,46,0.06);position:sticky;top:80px}
+.preview-product{position:relative;width:260px;height:260px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center}
+.preview-product .preview-emoji{font-size:120px;filter:drop-shadow(0 12px 30px rgba(92,61,46,0.15))}
+.engrave-text{position:absolute;bottom:32%;left:50%;transform:translateX(-50%);font:italic 600 clamp(16px,2vw,24px) var(--font-s);color:var(--wood);text-shadow:0 1px 2px rgba(0,0,0,0.1);white-space:nowrap;max-width:80%;overflow:hidden;text-overflow:ellipsis;transition:all 0.3s}
+.preview-hint{font:400 10px var(--font-b);color:var(--text-light);letter-spacing:1.5px;text-transform:uppercase;margin-top:8px}
+.preview-angle{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.angle-btn{width:40px;height:40px;border-radius:8px;background:var(--card);border:1px solid rgba(92,61,46,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;font-size:18px}
+.angle-btn:hover,.angle-btn.active{border-color:var(--accent);background:rgba(196,149,106,0.06)}
+.pers-form{display:flex;flex-direction:column;gap:20px}
+.pers-form h3{font:700 28px var(--font-d);color:var(--wood-dark)}
+.pers-form>p{font:400 13px/1.6 var(--font-b);color:var(--text-light)}
+.product-selector{display:flex;gap:10px;flex-wrap:wrap}
+.product-opt{padding:8px 16px;border-radius:8px;background:var(--bg);border:1.5px solid rgba(92,61,46,0.08);cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:6px;font:400 12px var(--font-b);color:var(--text-mid)}
+.product-opt:hover,.product-opt.active{border-color:var(--accent);background:rgba(196,149,106,0.06);color:var(--wood-dark)}
+.product-opt .opt-emoji{font-size:18px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font:500 10px var(--font-b);color:var(--text-light);letter-spacing:1.5px;text-transform:uppercase}
+.fg input,.fg textarea{background:var(--bg);border:1px solid rgba(92,61,46,0.08);border-radius:6px;padding:12px 14px;font:400 14px var(--font-b);color:var(--text);outline:none;transition:border-color 0.3s;resize:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--accent)}
+.fo{display:flex;gap:7px}
+.fox{flex:1;padding:10px;background:var(--bg);border:1.5px solid rgba(92,61,46,0.06);border-radius:6px;text-align:center;cursor:pointer;transition:all 0.3s;font-size:13px;color:var(--text-mid)}
+.fox:hover,.fox.a{border-color:var(--accent);color:var(--wood-dark);background:rgba(196,149,106,0.05)}
+.upload-zone{border:2px dashed rgba(92,61,46,0.15);border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all 0.3s;background:var(--bg)}
+.upload-zone:hover{border-color:var(--accent);background:rgba(196,149,106,0.04)}
+.upload-zone svg{width:28px;height:28px;stroke:var(--text-light);fill:none;stroke-width:1.5;margin-bottom:6px}
+.upload-zone p{font:400 12px var(--font-b);color:var(--text-light)}
+.upload-zone span{font:500 12px var(--font-b);color:var(--accent);text-decoration:underline}
+.upload-preview{margin-top:8px;padding:8px 12px;background:rgba(196,149,106,0.08);border-radius:6px;display:none;align-items:center;gap:8px;font:400 12px var(--font-b);color:var(--wood)}
+.upload-preview.show{display:flex}
+.upload-preview .remove-file{margin-left:auto;cursor:pointer;color:var(--text-light);font-size:16px}
+.pbt{display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid rgba(92,61,46,0.06);margin-top:8px}
+.pbp{font:700 24px var(--font-d);color:var(--wood-dark)}
+.pba{font:500 12px var(--font-b);color:#fff;background:var(--wood);padding:13px 30px;border-radius:4px;border:none;cursor:pointer;transition:all 0.3s;letter-spacing:0.5px}.pba:hover{background:var(--wood-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(58,37,24,0.2)}
+
+/* ══ REVIEWS CAROUSEL ══ */
+.reviews-section{background:var(--bg);overflow:hidden}
+.reviews-track-wrapper{position:relative;max-width:1100px;margin:36px auto 0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.reviews-track-wrapper::-webkit-scrollbar{display:none}
+.reviews-track{display:flex;gap:20px;padding:8px 4px}
+.review-card{min-width:310px;max-width:310px;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid rgba(92,61,46,0.05);transition:all 0.3s;flex-shrink:0}
+.review-card:hover{box-shadow:0 8px 30px rgba(92,61,46,0.08)}
+.review-top{display:flex;gap:12px;padding:16px 16px 0;align-items:center}
+.review-avatar{width:48px;height:48px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.review-meta{flex:1}
+.review-name{font:600 13px var(--font-d);color:var(--wood-dark)}
+.review-product-tag{font:400 10px var(--font-b);color:var(--accent);margin-top:2px}
+.review-stars{color:var(--gold);font-size:11px;letter-spacing:1px;margin-top:2px}
+.review-product-img{width:100%;height:160px;margin-top:12px;background:var(--surface);overflow:hidden}
+.review-product-img img{width:100%;height:100%;object-fit:cover}
+.review-body{padding:14px 16px;font:italic 400 13px/1.6 var(--font-sr);color:var(--text);border-top:1px solid rgba(92,61,46,0.04)}
+.reviews-nav{display:flex;justify-content:center;gap:12px;margin-top:24px}
+.reviews-nav button{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid rgba(92,61,46,0.1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s}
+.reviews-nav button:hover{background:var(--warm-bg);border-color:var(--accent)}
+.reviews-nav button svg{width:16px;height:16px;stroke:var(--wood);fill:none;stroke-width:2}
+
+/* ══ HISTORIA ══ */
+.abt{background:var(--warm-bg)}
+.al{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:1050px;margin:0 auto;align-items:center}
+.as{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.asc{background:var(--card);border-radius:8px;padding:24px;text-align:center;border:1px solid rgba(92,61,46,0.05);transition:transform 0.3s}
+.asc:hover{transform:translateY(-3px)}
+.asn{font:700 30px var(--font-d);color:var(--wood-dark)}.asl{font:400 11px var(--font-b);color:var(--text-light);margin-top:3px}
+
+/* ══ CTA VIDEO ══ */
+.cta{position:relative;text-align:center;padding:80px 48px;overflow:hidden;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cta-video{position:absolute;inset:0;z-index:0}
+.cta-video iframe{position:absolute;top:50%;left:50%;width:180%;height:180%;transform:translate(-50%,-50%);border:none;pointer-events:none}
+.cta-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(74,103,65,0.88),rgba(58,82,50,0.85));z-index:1}
+.cta-overlay::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 8Q56 24 40 40Q24 24 40 8z' fill='none' stroke='rgba(255,255,255,0.02)' stroke-width='0.5'/%3E%3C/svg%3E")}
+.cta-content{position:relative;z-index:2}
+.cta .st{color:rgba(255,255,255,0.4)}.cta .sh{color:#fff}.cta .sd{color:rgba(255,255,255,0.55);margin:0 auto 28px;text-align:center}
+.cb{display:inline-block;font:500 12px var(--font-b);color:var(--wood-dark);background:var(--cream);padding:14px 36px;border-radius:3px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s}.cb:hover{background:#fff;transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,0.15)}
+
+/* ══ FOOTER ══ */
+footer{background:var(--wood-dark);padding:44px 48px;color:rgba(255,255,255,0.4)}
+.fi{max-width:1050px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:36px}
+.fb{font:700 18px var(--font-d);color:#fff;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.fd{font:300 12px/1.6 var(--font-b);color:rgba(255,255,255,0.35);max-width:280px}
+.fc h4{font:600 10px var(--font-b);color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.fc a{display:block;font:400 12px var(--font-b);color:rgba(255,255,255,0.35);text-decoration:none;margin-bottom:6px;transition:color 0.3s}.fc a:hover{color:var(--accent)}
+.fbt{text-align:center;padding-top:28px;margin-top:28px;border-top:1px solid rgba(255,255,255,0.05);max-width:1050px;margin-left:auto;margin-right:auto}
+.fbt p{font:400 11px var(--font-b);color:rgba(255,255,255,0.25)}
+
+/* ══ WHATSAPP ══ */
+.wa{position:fixed;bottom:22px;right:22px;z-index:99;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(37,211,102,0.3);cursor:pointer;transition:all 0.3s;opacity:0;animation:fi 1s 2s forwards;text-decoration:none}.wa:hover{transform:scale(1.08)}.wa svg{width:24px;height:24px;fill:#fff}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{min-height:50vh}.hero-right{min-height:50vh}
+  section{padding:52px 20px!important}
+  .nk{display:none}
+  .pers-layout,.al{grid-template-columns:1fr;gap:28px}
+  .pg{grid-template-columns:1fr 1fr}
+  .review-card{min-width:280px;max-width:280px}
+  .fi{flex-direction:column}
+  .preview-panel{position:static}
+  nav{padding:12px 16px}
+}
+@media(max-width:600px){
+  .pg{grid-template-columns:1fr}
+  .hero-left-overlay{padding:32px 20px}
+  .carousel-slide img{height:240px}
+  .cat-filters{gap:6px}.cat-btn{padding:7px 14px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="nav">
+  <div class="nl">Silvinoland</div>
+  <ul class="nk">
+    <li><a href="#tienda">Tienda</a></li>
+    <li><a href="#pers">Personalizar</a></li>
+    <li><a href="#hist">Nuestra Historia</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="cart-icon">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <div class="cart-badge">0</div>
+    </div>
+    <a href="#tienda" class="nc">Explorar</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" style="padding:0">
+  <!-- #1: Video YouTube grabado láser -->
+  <div class="hero-left">
+    <iframe src="https://www.youtube.com/embed/8GdkVE0nq5g?autoplay=1&mute=1&loop=1&playlist=8GdkVE0nq5g&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+    <div class="hero-left-overlay">
+      <div class="hlc">
+        <p class="hs">Diseñados y realizados a mano en madera y acrílico, cada pieza es una obra de arte que realza tu estilo.</p>
+        <p class="hsu">Productos artesanales personalizables hechos con amor en Santiago, República Dominicana.</p>
+        <p class="hb">Silvinoland</p>
+      </div>
+      <a href="https://www.youtube.com/watch?v=8GdkVE0nq5g" target="_blank" class="play-btn">
+        <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        <span>Ver proceso</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- #2: Carrusel Colección Destacada -->
+  <div class="hero-right">
+    <p class="hcat" style="opacity:0;animation:fu .8s .4s forwards">Colección destacada</p>
+    <div class="carousel-container" id="heroCarousel">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=600&h=400&fit=crop" alt="Relojes"><div class="slide-label">🕰️ Relojes de Madera</div></div>
+        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=600&h=400&fit=crop" alt="Lentes"><div class="slide-label">🕶️ Lentes de Sol</div></div>
+        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=600&h=400&fit=crop" alt="Llaveros"><div class="slide-label">🔑 Llaveros Personalizados</div></div>
+        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=600&h=400&fit=crop" alt="Letreros"><div class="slide-label">🏠 Letreros Decorativos</div></div>
+        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600&h=400&fit=crop" alt="Accesorios"><div class="slide-label">✨ Accesorios Únicos</div></div>
+      </div>
+      <div class="carousel-arrows">
+        <div class="carousel-arrow" onclick="moveCarousel(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+        <div class="carousel-arrow" onclick="moveCarousel(1)"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+      </div>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <div class="hrc"><h2 class="hct" style="opacity:0;animation:fu .8s .6s forwards">Es Hora</h2></div>
+  </div>
+</section>
+
+<!-- ═══ BANNER ═══ -->
+<div class="sb"><p>gracias por apoyar pequeños negocios ♡</p></div>
+
+<!-- ═══ #3: TRUST BAR — uepapay ═══ -->
+<div class="tb">
+  <div class="ti"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Pago seguro con uepapay</div>
+  <div class="ti"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Hecho a mano</div>
+  <div class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Entrega 5-7 días</div>
+  <div class="ti"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Santiago, RD 🇩🇴</div>
+</div>
+
+<!-- ═══ #4: PRODUCTOS + CATEGORÍAS ═══ -->
+<section id="tienda">
+  <div style="text-align:center;margin-bottom:8px">
+    <p class="st">Colección</p>
+    <h2 class="sh">Nuestros Productos</h2>
+    <p class="sd" style="margin:0 auto">Cada artículo está diseñado para ser personalizado y convertirse en algo único.</p>
+  </div>
+  <div class="cat-filters rv">
+    <button class="cat-btn active" onclick="filterProducts('all',this)">Todos</button>
+    <button class="cat-btn" onclick="filterProducts('relojes',this)">⌚ Relojes</button>
+    <button class="cat-btn" onclick="filterProducts('lentes',this)">🕶️ Lentes</button>
+    <button class="cat-btn" onclick="filterProducts('libretas',this)">📓 Libretas</button>
+    <button class="cat-btn" onclick="filterProducts('corbatines',this)">🎀 Corbatines</button>
+    <button class="cat-btn" onclick="filterProducts('accesorios',this)">✨ Accesorios</button>
+    <button class="cat-btn" onclick="filterProducts('chulerias',this)">🎁 Chulerías</button>
+  </div>
+  <div class="pg rv" id="productGrid">
+    <div class="pc" data-category="relojes"><div class="pi"><span class="pb">✏ Personalizable</span><img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=400&h=300&fit=crop" alt="Reloj"></div><div class="pf"><h3 class="pn">Reloj De Madera Y Piel</h3><p class="pp">RD$ 2,400.00</p><p class="pr">★★★★★ (12)</p></div></div>
+    <div class="pc" data-category="relojes"><div class="pi"><span class="pb">✏ Personalizable</span><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=300&fit=crop" alt="Reloj"></div><div class="pf"><h3 class="pn">Reloj Clásico Grabado</h3><p class="pp">RD$ 2,800.00</p><p class="pr">★★★★★ (8)</p></div></div>
+    <div class="pc" data-category="lentes"><div class="pi"><span class="pb">✏ Personalizable</span><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=400&h=300&fit=crop" alt="Lentes"></div><div class="pf"><h3 class="pn">Lentes De Sol Madera</h3><p class="pp">RD$ 1,800.00</p><p class="pr">★★★★★ (15)</p></div></div>
+    <div class="pc" data-category="libretas"><div class="pi"><span class="pb">✏ Personalizable</span><img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=400&h=300&fit=crop" alt="Libreta"></div><div class="pf"><h3 class="pn">Libreta Tapa De Madera</h3><p class="pp">RD$ 1,200.00</p><p class="pr">★★★★★ (9)</p></div></div>
+    <div class="pc" data-category="corbatines"><div class="pi"><span class="pb">✏ Personalizable</span><img src="https://images.unsplash.com/photo-1589756823695-278bc923a400?w=400&h=300&fit=crop" alt="Corbatín"></div><div class="pf"><h3 class="pn">Corbatín Madera Natural</h3><p class="pp">RD$ 950.00</p><p class="pr">★★★★★ (7)</p></div></div>
+    <div class="pc" data-category="accesorios"><div class="pi"><span class="pb">✏ Personalizable</span><img src="https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=400&h=300&fit=crop" alt="Llavero"></div><div class="pf"><h3 class="pn">Llavero Grabado Láser</h3><p class="pp">RD$ 450.00</p><p class="pr">★★★★★ (22)</p></div></div>
+    <div class="pc" data-category="accesorios"><div class="pi"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=300&fit=crop" alt="Separador"></div><div class="pf"><h3 class="pn">Separador De Libros</h3><p class="pp">RD$ 350.00</p><p class="pr">★★★★★ (11)</p></div></div>
+    <div class="pc" data-category="chulerias"><div class="pi"><span class="pb">✏ Personalizable</span><img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=400&h=300&fit=crop" alt="Letrero"></div><div class="pf"><h3 class="pn">Letrero Bienvenida</h3><p class="pp">RD$ 2,000.00</p><p class="pr">★★★★★ (10)</p></div></div>
+    <div class="pc" data-category="chulerias"><div class="pi"><span class="pb">✏ Personalizable</span><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop" alt="Cocina"></div><div class="pf"><h3 class="pn">Juego De Cocina 3 Pzas</h3><p class="pp">RD$ 4,700.00</p><p class="pr">★★★★★ (5)</p></div></div>
+    <div class="pc" data-category="chulerias"><div class="pi"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop" alt="Porta velas"></div><div class="pf"><h3 class="pn">Porta Velas Artesanal</h3><p class="pp">RD$ 1,500.00</p><p class="pr">★★★★★ (6)</p></div></div>
+  </div>
+</section>
+
+<!-- ═══ #5: PERSONALIZACIÓN MEJORADA ═══ -->
+<section class="pers" id="pers">
+  <div class="pers-layout">
+    <div class="preview-panel rv">
+      <div class="preview-product">
+        <span class="preview-emoji" id="previewEmoji">⌚</span>
+        <div class="engrave-text" id="engravePreview">"Tu nombre aquí"</div>
+      </div>
+      <p class="preview-hint">Vista previa en tiempo real</p>
+      <div class="preview-angle">
+        <div class="angle-btn active" title="Frontal">👁️</div>
+        <div class="angle-btn" title="Detalle">🔍</div>
+        <div class="angle-btn" title="Escala">📐</div>
+      </div>
+    </div>
+    <div class="pers-form rv">
+      <p class="st">Personaliza</p>
+      <h3>Crea tu pieza única</h3>
+      <p>Selecciona un producto, escribe tu mensaje y sube tu diseño. Mira la vista previa en tiempo real.</p>
+      <div class="fg"><label>Producto</label>
+        <div class="product-selector">
+          <div class="product-opt active" data-emoji="⌚" data-name="Reloj De Madera" data-price="2,400" onclick="selectProduct(this)"><span class="opt-emoji">⌚</span> Reloj</div>
+          <div class="product-opt" data-emoji="🕶️" data-name="Lentes De Sol" data-price="1,800" onclick="selectProduct(this)"><span class="opt-emoji">🕶️</span> Lentes</div>
+          <div class="product-opt" data-emoji="📓" data-name="Libreta Madera" data-price="1,200" onclick="selectProduct(this)"><span class="opt-emoji">📓</span> Libreta</div>
+          <div class="product-opt" data-emoji="🏷️" data-name="Llavero Grabado" data-price="450" onclick="selectProduct(this)"><span class="opt-emoji">🏷️</span> Llavero</div>
+          <div class="product-opt" data-emoji="🏠" data-name="Letrero Madera" data-price="2,000" onclick="selectProduct(this)"><span class="opt-emoji">🏠</span> Letrero</div>
+        </div>
+      </div>
+      <div class="fg"><label>Texto a grabar</label><input type="text" id="engraveInput" placeholder="Escribe tu nombre o mensaje..." maxlength="25" oninput="updatePreview()"></div>
+      <div class="fg"><label>Mensaje adicional (opcional)</label><textarea rows="2" placeholder="Ej: Feliz aniversario, Con amor para mamá..."></textarea></div>
+      <div class="fg"><label>Estilo de grabado</label>
+        <div class="fo">
+          <div class="fox a" data-f="'Dancing Script',cursive" onclick="setFont(this)" style="font-family:'Dancing Script'">Script</div>
+          <div class="fox" data-f="'Playfair Display',serif" onclick="setFont(this)" style="font-family:'Playfair Display'">Clásica</div>
+          <div class="fox" data-f="'Nunito Sans',sans-serif" onclick="setFont(this)" style="font-family:'Nunito Sans';font-weight:700">Bold</div>
+        </div>
+      </div>
+      <div class="fg"><label>Sube tu diseño o logo (opcional)</label>
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Arrastra tu archivo aquí o <span>busca en tu dispositivo</span></p>
+          <p style="font-size:10px;margin-top:4px">PNG, JPG, SVG, AI — Máx. 10MB</p>
+        </div>
+        <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.svg,.ai,.pdf" style="display:none" onchange="handleFile(this)">
+        <div class="upload-preview" id="uploadPreview"><span>📎</span><span id="fileName"></span><span class="remove-file" onclick="removeFile()">✕</span></div>
+      </div>
+      <div class="pbt">
+        <div><p style="font:400 11px var(--font-b);color:var(--text-light)" id="productLabel">Reloj De Madera + Grabado</p><p class="pbp" id="productPrice">RD$ 2,400</p></div>
+        <button class="pba" onclick="addToCart()">Agregar al Carrito</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ #6: RESEÑAS CAROUSEL DINÁMICO ═══ -->
+<section class="reviews-section">
+  <div style="text-align:center;margin-bottom:8px">
+    <p class="st">Reseñas verificadas</p>
+    <h2 class="sh">Clientes Felices</h2>
+  </div>
+  <div class="reviews-track-wrapper rv" id="reviewsWrapper">
+    <div class="reviews-track" id="reviewsTrack">
+      <div class="review-card"><div class="review-top"><div class="review-avatar">👩🏽</div><div class="review-meta"><p class="review-name">María G.</p><p class="review-product-tag">Reloj De Madera — Personalizado</p><p class="review-stars">★★★★★</p></div></div><div class="review-product-img"><img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=400&h=200&fit=crop" alt="Producto"></div><div class="review-body">"Le regalé el reloj a mi esposo con su nombre grabado. Quedó impresionado con la calidad. 100% recomendado."</div></div>
+      <div class="review-card"><div class="review-top"><div class="review-avatar">👨🏽</div><div class="review-meta"><p class="review-name">Carlos R.</p><p class="review-product-tag">Juego De Cocina — Personalizado</p><p class="review-stars">★★★★★</p></div></div><div class="review-product-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=200&fit=crop" alt="Producto"></div><div class="review-body">"La tabla de cocina personalizada fue el regalo perfecto para mi mamá. El grabado quedó precioso."</div></div>
+      <div class="review-card"><div class="review-top"><div class="review-avatar">👩🏻</div><div class="review-meta"><p class="review-name">Ana P.</p><p class="review-product-tag">Letrero Bienvenida</p><p class="review-stars">★★★★★</p></div></div><div class="review-product-img"><img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=400&h=200&fit=crop" alt="Producto"></div><div class="review-body">"Compré el letrero para nuestra casa nueva. La calidad es increíble y el servicio por WhatsApp fue muy rápido."</div></div>
+      <div class="review-card"><div class="review-top"><div class="review-avatar">👨🏾</div><div class="review-meta"><p class="review-name">José M.</p><p class="review-product-tag">Lentes De Sol — Grabado</p><p class="review-stars">★★★★★</p></div></div><div class="review-product-img"><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=400&h=200&fit=crop" alt="Producto"></div><div class="review-body">"Los lentes son espectaculares, se sienten premium. El grabado le da un toque único. Ya pedí otros para regalar."</div></div>
+      <div class="review-card"><div class="review-top"><div class="review-avatar">👩🏽</div><div class="review-meta"><p class="review-name">Laura D.</p><p class="review-product-tag">Libreta Tapa Madera</p><p class="review-stars">★★★★★</p></div></div><div class="review-product-img"><img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=400&h=200&fit=crop" alt="Producto"></div><div class="review-body">"La libreta es hermosa. Cada vez que la uso en reuniones, todos preguntan dónde la conseguí. Producto dominicano de primera."</div></div>
+    </div>
+  </div>
+  <div class="reviews-nav">
+    <button onclick="scrollReviews(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button onclick="scrollReviews(1)"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>
+  </div>
+</section>
+
+<!-- ═══ #9: NUESTRA HISTORIA (mantenida) ═══ -->
+<section class="abt" id="hist">
+  <div class="al">
+    <div class="rv">
+      <p class="st">Nuestra Historia</p>
+      <h2 class="sh">Creamos piezas con alma</h2>
+      <p class="sd" style="margin-bottom:14px">Desde Santiago, República Dominicana, cada producto nace de la pasión por la madera y el detalle artesanal.</p>
+      <p class="sd">No somos una fábrica. Somos artesanos que creen que lo especial merece ser único.</p>
+    </div>
+    <div class="as rv">
+      <div class="asc"><p class="asn">500+</p><p class="asl">Piezas entregadas</p></div>
+      <div class="asc"><p class="asn">100%</p><p class="asl">Hecho a mano</p></div>
+      <div class="asc"><p class="asn">4.9★</p><p class="asl">Satisfacción</p></div>
+      <div class="asc"><p class="asn">🇩🇴</p><p class="asl">Santiago, RD</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ #7: CTA CON VIDEO DE FONDO ═══ -->
+<div class="cta">
+  <div class="cta-video">
+    <iframe src="https://www.youtube.com/embed/8GdkVE0nq5g?autoplay=1&mute=1&loop=1&playlist=8GdkVE0nq5g&controls=0&showinfo=0&modestbranding=1&rel=0&start=30&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <p class="st">El regalo perfecto</p>
+    <h2 class="sh">¿Listo para crear algo único?</h2>
+    <p class="sd">Personaliza tu próxima pieza en menos de 2 minutos.</p>
+    <a href="#pers" class="cb">Personalizar Ahora</a>
+  </div>
+</div>
+
+<!-- ═══ #9: FOOTER (mantenido) ═══ -->
+<footer>
+  <div class="fi">
+    <div><p class="fb">Silvinoland</p><p class="fd">Artículos artesanales personalizables hechos a mano en madera y acrílico. Santiago, República Dominicana.</p></div>
+    <div class="fc"><h4>Tienda</h4><a href="#">Relojes</a><a href="#">Lentes</a><a href="#">Libretas</a><a href="#">Corbatines</a><a href="#">Accesorios</a></div>
+    <div class="fc"><h4>Info</h4><a href="#">Política de Envío</a><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Contacto</a></div>
+    <div class="fc"><h4>Contacto</h4><a href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">info@silvinoland.com</a></div>
+  </div>
+  <div class="fbt"><p>© 2026 Silvinoland — Todos los derechos reservados</p></div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a class="wa" href="https://wa.me/18091234567?text=Hola!%20Me%20interesa%20un%20producto%20de%20Silvinoland" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50));
+
+// Hero Carousel
+let currentSlide=0;
+const track=document.getElementById('carouselTrack'),totalSlides=track.children.length,dotsC=document.getElementById('carouselDots');
+for(let i=0;i<totalSlides;i++){const d=document.createElement('div');d.className='carousel-dot'+(i===0?' active':'');d.onclick=()=>goToSlide(i);dotsC.appendChild(d)}
+function goToSlide(n){currentSlide=n;track.style.transform=`translateX(-${n*100}%)`;document.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===n))}
+function moveCarousel(dir){let n=currentSlide+dir;if(n<0)n=totalSlides-1;if(n>=totalSlides)n=0;goToSlide(n)}
+setInterval(()=>moveCarousel(1),4000);
+
+// Category Filter
+function filterProducts(cat,btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.pc').forEach(c=>{if(cat==='all'||c.dataset.category===cat){c.classList.remove('hidden');c.style.animation='fu 0.4s forwards'}else c.classList.add('hidden')});
+}
+
+// Personalization
+function updatePreview(){const v=document.getElementById('engraveInput').value;document.getElementById('engravePreview').textContent=v?'"'+v+'"':'"Tu nombre aquí"'}
+function setFont(el){document.querySelectorAll('.fox').forEach(o=>o.classList.remove('a'));el.classList.add('a');document.getElementById('engravePreview').style.fontFamily=el.dataset.f}
+function selectProduct(el){document.querySelectorAll('.product-opt').forEach(o=>o.classList.remove('active'));el.classList.add('active');document.getElementById('previewEmoji').textContent=el.dataset.emoji;document.getElementById('productLabel').textContent=el.dataset.name+' + Grabado';document.getElementById('productPrice').textContent='RD$ '+el.dataset.price}
+
+// File Upload
+function handleFile(input){if(input.files.length>0){document.getElementById('fileName').textContent=input.files[0].name;document.getElementById('uploadPreview').classList.add('show')}}
+function removeFile(){document.getElementById('fileInput').value='';document.getElementById('uploadPreview').classList.remove('show')}
+const uz=document.getElementById('uploadZone');
+uz.addEventListener('dragover',e=>{e.preventDefault();uz.style.borderColor='var(--accent)';uz.style.background='rgba(196,149,106,0.06)'});
+uz.addEventListener('dragleave',()=>{uz.style.borderColor='';uz.style.background=''});
+uz.addEventListener('drop',e=>{e.preventDefault();uz.style.borderColor='';uz.style.background='';if(e.dataTransfer.files.length>0){document.getElementById('fileInput').files=e.dataTransfer.files;handleFile(document.getElementById('fileInput'))}});
+
+// Cart
+let cartCount=0;
+function addToCart(){cartCount++;document.querySelector('.cart-badge').textContent=cartCount;const n=document.querySelector('.product-opt.active')?.dataset.name||'Producto';const t=document.getElementById('engraveInput').value;alert('¡Agregado al carrito!\n'+n+(t?' con grabado: "'+t+'"':''))}
+
+// Reviews Scroll
+function scrollReviews(dir){document.getElementById('reviewsWrapper').scrollBy({left:dir*340,behavior:'smooth'})}
+
+// Scroll Reveal
+const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');ob.unobserve(e.target)}})},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>ob.observe(el));
+</script>
+</body>
+</html>
